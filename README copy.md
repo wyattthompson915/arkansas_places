@@ -61,14 +61,19 @@ To rebuild the database: `python etl/build_db.py`.
   "Change" everywhere means 2020 to 2025.
 - **Population, 2010-2019**: counties only, from the JsonOfCounties compilation. These come
   from the older estimate series, so expect a small step between 2019 and 2020.
-- **Race, ethnicity and age**: American Community Survey 2019-2023, table DP05
-  (`dp05_places.csv`, `dp05_counties.csv`). These are survey averages with real sampling
+- **Race, ethnicity and age**: American Community Survey 2020-2024, from the detailed tables
+  B01001, B01002 and B03002 (`acs5_2024.csv`, written by `etl/fetch_acs.py`). These are survey averages with real sampling
   error, which is large for the smallest towns. Race groups are non-Hispanic so the five
   shares add to 100. One town (Victoria) has no surveyed residents and shows blanks.
-- **Income, poverty, education**: ACS 2019-2023, tables DP03 and DP02, for counties and
-  municipalities (`dp03_*.csv`, `dp02_*.csv`). Income is median household income and
-  per-capita income in 2023 dollars; education is adults 25 and over. The Census Bureau
-  withholds median household income for 32 very small towns, which show a dash.
+- **Income, poverty, education**: ACS 2020-2024, tables B19013, B19301, B17001 and B15003,
+  for counties and municipalities (same file). Income is median household income and
+  per-capita income in 2024 dollars; education is adults 25 and over. The Census Bureau
+  withholds median household income for 36 very small towns, which show a dash.
+- The ACS figures are computed from the detailed tables the same way the Census data-profile
+  tables (DP02, DP03, DP05) compute them. Checked against the 2019-2023 profile downloads:
+  every value matched for all 575 places, except two 0.1-point rounding differences.
+  To move to a newer survey: `python etl/fetch_acs.py <year>`, set `ACS_YEAR` in
+  `etl/build_db.py`, rebuild, and update the label in `static/app.js`.
 - **Presidential results, 2008-2024**: tonmcg county-level dataset. Its 2012 and 2016
   Arkansas totals run about 1% below the certified statewide counts.
 - Election results are only published by county, so a city or town shows the results of the

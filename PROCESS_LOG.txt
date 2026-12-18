@@ -145,18 +145,40 @@ Class project, built with Claude on Friday 9 October 2026
      - The browse table's "Pres. margin" column and the compare page still show a city's
        county result, labelled as such
    TODO:
-     - Download the state-level ACS 2019-2023 DP02, DP03 and DP05 for Arkansas and load
-       them, so the state dashboard uses exact published figures instead of estimates
-       made from the counties (WEIGHTED / STATE_APPROX in app/main.py)
+     - Load the state row (geoid 05) from data/raw/census/acs5_2024.csv, so the state
+       dashboard uses exact published figures instead of estimates made from the
+       counties (WEIGHTED / STATE_APPROX in app/main.py). See 9.
 
-9. KNOWN GAPS
-   - Median household income is withheld by the Census Bureau for 32 very small towns
+9. DATA REFRESH (17 December 2026)
+   Population:
+     - Census Vintage 2025 subcounty estimates (sub-est2025_5.csv) replace Vintage 2024.
+       Adds 2025 and revises 2020-2024 (state 2024: 3,088,354 -> 3,096,080).
+       Counties sum to 3,114,791 for 2025, matching the state row
+     - New city: Diamondhead (Garland County), 501 municipalities. Garfield town -> city
+     - Vintage 2026 so far covers states only; counties (about March) and cities and
+       towns (about May) come later
+   Survey data, ACS 2019-2023 -> 2020-2024:
+     - The Census data API now needs a key, so the new etl/fetch_acs.py reads the ACS
+       table-based summary file instead (no key) and keeps Arkansas rows only. It builds
+       the DP02/DP03/DP05 figures from detailed tables B01001, B01002, B03002, B15003,
+       B17001, B19013 and B19301 into one file, data/raw/census/acs5_2024.csv
+     - build_db.py reads that file; the six dp0*_*.csv downloads are no longer used and
+       were removed
+   Checks:
+     - Ran fetch_acs.py for 2019-2023 and compared with the DP-based database: all 12
+       measures matched for all 575 places, except pct_bachelors off by 0.1 in two towns
+       (rounding)
+     - 2020-2024: 575 places with survey data (Diamondhead is too new to be surveyed);
+       income withheld for 36 towns; Gilbert now has median age and income
+
+10. KNOWN GAPS
+   - Median household income is withheld by the Census Bureau for 36 very small towns
    - County outlines are coarser than city outlines, so edges do not line up exactly
    - No place-name labels on the map; names appear on hover
    - Map zoom was tested with a mouse only, not on a touch screen
    - County population has a small break between the 2019 and 2020 estimate series
    - ACS figures for very small towns carry large sampling error; Victoria (pop. 18) has
-     no survey data and Gilbert has no median age or income
+     no survey data
    - 2012 and 2016 vote totals are about 1% under certified counts
    - State median age and median household income are approximations (see TODO in 8)
    - Diamondhead (Garland County, new in Vintage 2025) has population only: no ACS survey

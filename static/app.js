@@ -182,7 +182,7 @@ function statTiles(p) {
 
 /* Chart cards: population, race, age/education/poverty and, except for cities and towns, the vote share. */
 function statCharts(p, extra = "") {
-  const survey = "Share of residents, 2019–2023 survey average" + (p.kind === "state" ? ", weighted from county figures" : "");
+  const survey = "Share of residents, 2020–2024 survey average" + (p.kind === "state" ? ", weighted from county figures" : "");
   return `<div class="grid two">
     <section class="card"><h2>Population</h2><p class="sub">Annual July 1 estimates</p><div id="pop"></div></section>
     <section class="card"><h2>Race and ethnicity</h2><p class="sub">${survey}</p><div id="race"></div>

@@ -92,7 +92,7 @@ def compare(ids: str = Query(..., description="comma-separated geoids, up to 3")
 
 # ACS measures averaged across counties, weighted by population. Shares and per-capita income
 # come out close to the published state figure; the two medians are only approximations.
-# TODO: replace with the state-level ACS 2019-2023 DP02/DP03/DP05 rows once downloaded.
+# TODO: use the state row (geoid 05) that etl/fetch_acs.py already writes to acs5_2024.csv.
 WEIGHTED = ["pct_white", "pct_black", "pct_hispanic", "pct_asian", "pct_other", "median_age",
             "pct_under18", "pct_65plus", "median_household_income", "per_capita_income",
             "poverty_rate", "pct_bachelors"]
