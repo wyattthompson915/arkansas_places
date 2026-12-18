@@ -141,7 +141,7 @@ const BLUES = ["#dbe9fb", "#b2d0f5", "#86b6ef", "#5598e8", "#2f78d8", "#1c5cab",
 const BREAKS = [0.2, 0.4, 0.6, 0.8, 0.9, 0.95];
 const MAP_METRICS = {
   population:     { label: "Population", fmt: v => v.toLocaleString(), scale: "quantile" },
-  pop_change_pct: { label: "Population change, 2020–24", fmt: v => (v > 0 ? "+" : "") + v + "%",
+  pop_change_pct: { label: "Population change, 2020–25", fmt: v => (v > 0 ? "+" : "") + v + "%",
                     bins: [-10, -5, 0, 5, 10],
                     colors: ["#b84a1e", "#eb6834", "#f6c3ad", "#b7d3f6", "#3987e5", "#184f95"],
                     binLabels: ["below −10%", "−10 to −5%", "−5 to 0%", "0 to +5%", "+5 to +10%", "above +10%"] },

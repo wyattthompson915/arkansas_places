@@ -22,7 +22,7 @@ RAW = ROOT / "data" / "raw"
 CENSUS = RAW / "census"
 DB = ROOT / "data" / "arkansas.duckdb"
 KM2_TO_SQMI = 0.386102
-EST_YEARS = [2020, 2021, 2022, 2023, 2024]
+EST_YEARS = [2020, 2021, 2022, 2023, 2024, 2025]
 CHANGE_BASE_YEAR = 2020          # "population change" is measured from here for every place
 
 SCHEMA = """
@@ -145,9 +145,9 @@ def load_county_demographics(con):
     return n
 
 
-# ---------- population estimates (counties 2020-24, every city and town) ----------
+# ---------- population estimates (counties 2020-25, every city and town) ----------
 def load_estimates(con):
-    with open(CENSUS / "sub-est2024_5.csv", encoding="latin-1", newline="") as f:
+    with open(CENSUS / "sub-est2025_5.csv", encoding="latin-1", newline="") as f:
         rows = list(csv.DictReader(f))
     county_names = dict(con.execute("SELECT geoid, name FROM places WHERE kind = 'county'").fetchall())
     years = lambda r: [int(r[f"POPESTIMATE{y}"]) for y in EST_YEARS]
@@ -156,7 +156,7 @@ def load_estimates(con):
     parts = defaultdict(list)
     for r in rows:
         if r["SUMLEV"] == "157":
-            parts[r["PLACE"]].append((int(r["POPESTIMATE2024"]), r["STATE"] + r["COUNTY"]))
+            parts[r["PLACE"]].append((int(r["POPESTIMATE2025"]), r["STATE"] + r["COUNTY"]))
 
     n = 0
     for r in rows:
@@ -242,8 +242,8 @@ def main():
                 "types={'county_fips': 'VARCHAR'})")
     gh, cb = "https://github.com/", "https://www.census.gov/"
     con.executemany("INSERT INTO sources VALUES (?,?,?,?)", [
-        ["Population, 2020-2024", "counties, cities and towns; July 1 estimates",
-         "Census Bureau, Vintage 2024 subcounty population estimates", cb + "programs-surveys/popest.html"],
+        ["Population, 2020-2025", "counties, cities and towns; July 1 estimates",
+         "Census Bureau, Vintage 2025 subcounty population estimates", cb + "programs-surveys/popest.html"],
         ["Population, 2010-2019", "counties only; July 1 estimates",
          "JsonOfCounties (Census Bureau estimates)", gh + "evangambit/JsonOfCounties"],
         ["Race, ethnicity and age", "counties, cities and towns; 2019-2023 average",

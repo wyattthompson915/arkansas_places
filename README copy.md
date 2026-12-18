@@ -56,9 +56,9 @@ To rebuild the database: `python etl/build_db.py`.
 
 ## Data notes
 
-- **Population, 2020-2024**: Census Bureau Vintage 2024 estimates for all 75 counties and
-  all 500 incorporated cities and towns (`data/raw/census/sub-est2024_5.csv`).
-  "Change" everywhere means 2020 to 2024.
+- **Population, 2020-2025**: Census Bureau Vintage 2025 estimates for all 75 counties and
+  all 500 incorporated cities and towns (`data/raw/census/sub-est2025_5.csv`).
+  "Change" everywhere means 2020 to 2025.
 - **Population, 2010-2019**: counties only, from the JsonOfCounties compilation. These come
   from the older estimate series, so expect a small step between 2019 and 2020.
 - **Race, ethnicity and age**: American Community Survey 2019-2023, table DP05

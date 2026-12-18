@@ -159,4 +159,6 @@ Class project, built with Claude on Friday 9 October 2026
      no survey data and Gilbert has no median age or income
    - 2012 and 2016 vote totals are about 1% under certified counts
    - State median age and median household income are approximations (see TODO in 8)
+   - Diamondhead (Garland County, new in Vintage 2025) has population only: no ACS survey
+     data and no outline in the 2023 boundary file, so it does not appear on the city map
    - Not tested: running on Windows/macOS, or on Python versions other than 3.13
